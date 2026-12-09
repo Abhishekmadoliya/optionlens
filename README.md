@@ -5,10 +5,10 @@ TypeScript throughout: Next.js (App Router) · NestJS · PostgreSQL (TypeORM + m
 
 ## Live Deployment
 
-- **Web App:** `TODO: add Vercel URL after deployment`
-- **API Health:** `TODO: add Render URL /health after deployment`
+- **Web App:** https://optionlens-zeta.vercel.app
+- **API Health:** https://optionlens-11ut.onrender.com/health
 - **Demo Login:** `demo@optionlens.dev` / `Demo@12345`
-- **Sample CSV:** `sample/nifty_chain.csv` (also downloadable from `<web-url>/nifty_chain.csv` and linked on the dashboard). Enter **spot `24000`**, **lot size `75`**, **snapshot `2026-12-08T10:00` (IST)**.
+- **Sample CSV:** `sample/nifty_chain.csv` (also downloadable at https://optionlens-zeta.vercel.app/nifty_chain.csv and linked on the dashboard). Enter **spot `24000`**, **lot size `75`**, **snapshot `2026-12-08T10:00` (IST)**.
 - *Note on free tiers:* On Render free tier, the API spins down after inactivity; the first request after idle may take 30–60 seconds to wake up.
 
 ## Run Locally
