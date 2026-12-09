@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: optionlens
+      POSTGRES_PASSWORD: optionlens
+      POSTGRES_DB: optionlens
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U optionlens"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    volumes: [mongodata:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      PORT: 4000
+      DATABASE_URL: postgres://optionlens:optionlens@postgres:5432/optionlens
+      DATABASE_SSL: ${DATABASE_SSL:-false}
+      MONGO_URL: mongodb://mongo:27017/optionlens
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+      RISK_FREE_RATE: ${RISK_FREE_RATE:-0.065}
+      EXPLAIN_PROVIDER: ${EXPLAIN_PROVIDER:-mock}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
+    ports: ["4000:4000"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      mongo: { condition: service_healthy }
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  mongodata:
