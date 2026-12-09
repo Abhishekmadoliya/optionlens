@@ -20,7 +20,7 @@ export const config = {
   databaseUrl: env('DATABASE_URL', 'postgres://optionlens:optionlens@localhost:5432/optionlens'),
   databaseSsl: env('DATABASE_SSL', 'false') === 'true',
   mongoUrl: env('MONGO_URL', 'mongodb://localhost:27017/optionlens'),
-  corsOrigin: env('CORS_ORIGIN', 'http://localhost:3000'),
+  corsOrigin: env('CORS_ORIGIN', 'https://optionlens-zeta.vercel.app'),
   explainProvider: env('EXPLAIN_PROVIDER', 'mock') as 'mock' | 'llm',
   geminiApiKey: env('GEMINI_API_KEY', '') || env('GOOGLE_API_KEY', ''),
   geminiModel: env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
