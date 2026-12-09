@@ -9,7 +9,16 @@ import { config } from './config';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.useBodyParser('json', { limit: '5mb' });
-  app.enableCors({ origin: config.corsOrigin.split(','), credentials: false });
+  const origins = config.corsOrigin
+    .split(',')
+    .map((o) =>
+      o
+        .trim()
+        .replace(/^['"]|['"]$/g, '')
+        .replace(/\/+$/, ''),
+    )
+    .filter(Boolean);
+  app.enableCors({ origin: origins, credentials: false });
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
