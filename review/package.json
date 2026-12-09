@@ -1,0 +1,21 @@
+{
+  "name": "optionlens-review",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:original": "node -e \"const { spawnSync } = require('child_process'); const r = spawnSync(process.execPath, [require.resolve('jest/bin/jest')], { stdio: 'inherit', env: { ...process.env, TARGET: 'original' } }); process.exit(r.status ?? 1);\""
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.5.0"
+  },
+  "jest": {
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": { "^.+\\.ts$": "ts-jest" },
+    "testEnvironment": "node"
+  }
+}
